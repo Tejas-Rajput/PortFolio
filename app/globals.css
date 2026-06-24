@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   SINGLE SOURCE OF TRUTH FOR COLORS
+   Change a value here and it propagates everywhere
+   (Tailwind config consumes these via var(--token))
+   ============================================================ */
+
+:root,
+[data-theme="dark"] {
+  /* Brand */
+  --primary: #ef1a2d;
+  --primary-glow: #ff4d5e;
+  --primary-soft: rgba(239, 26, 45, 0.12);
+  --primary-ring: rgba(239, 26, 45, 0.35);
+
+  /* Accent secondary (for gradients) */
+  --accent-2: #ff8a3d;
+  --accent-3: #ffd166;
+
+  /* Surfaces */
+  --bg: #0a0a0f;
+  --bg-soft: #0f0f17;
+  --bg-card: #13131c;
+  --bg-elev: rgba(19, 19, 28, 0.7);
+
+  /* Text */
+  --foreground: #e6e6f0;
+  --muted: #9a9ab0;
+  --mute-dim: #6b6b80;
+
+  /* Lines */
+  --border: #22222e;
+
+  /* Gradient text */
+  --gradient-text: linear-gradient(120deg, #ef1a2d, #ff8a3d, #ffd166);
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --primary: #ef1a2d;
+  --primary-glow: #c91222;
+  --primary-soft: rgba(239, 26, 45, 0.10);
+  --primary-ring: rgba(239, 26, 45, 0.30);
+
+  --accent-2: #ff6b35;
+  --accent-3: #f59e0b;
+
+  --bg: #fafaf7;
+  --bg-soft: #f3f3ee;
+  --bg-card: #ffffff;
+  --bg-elev: rgba(255, 255, 255, 0.8);
+
+  --foreground: #0d0d12;
+  --muted: #4f4f5e;
+  --mute-dim: #7a7a8a;
+
+  --border: #e4e4ec;
+
+  --gradient-text: linear-gradient(120deg, #ef1a2d, #ff6b35, #f59e0b);
+
+  color-scheme: light;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* iOS safe-area insets so floating elements clear the notch */
+  scroll-padding-top: 5rem;
+}
+
+html, body {
+  max-width: 100vw;
+  overflow-x: clip;
+}
+
+body {
+  background: var(--bg);
+  color: var(--foreground);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Section spacing — phone → tablet → desktop */
+.section-pad {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+@media (min-width: 640px) {
+  .section-pad { padding-top: 4rem; padding-bottom: 4rem; }
+}
+@media (min-width: 1024px) {
+  .section-pad { padding-top: 6rem; padding-bottom: 6rem; }
+}
+
+/* Section header bottom margin a touch tighter on small screens */
+.section-pad .mb-12 { margin-bottom: 2rem; }
+@media (min-width: 768px) {
+  .section-pad .mb-12 { margin-bottom: 3rem; }
+}
+
+/* Touch devices: disable cursor-spotlight glow effects (no-op pointer
+   that gets stuck on tap) — keeps the design crisp on mobile/tablet. */
+@media (hover: none) {
+  .group .group-hover\\:opacity-20,
+  .group .group-hover\\:rotate-45 {
+    transform: none !important;
+    opacity: 0 !important;
+  }
+}
+
+::selection {
+  background: var(--primary-ring);
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--mute-dim); }
+
+/* Gradient text */
+.text-gradient {
+  background: var(--gradient-text);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-x 6s ease infinite;
+}
+
+/* Glass */
+.glass {
+  background: var(--bg-elev);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+}
+
+/* Glow */
+.glow {
+  box-shadow: 0 0 40px var(--primary-ring);
+}
+
+/* Grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(var(--primary-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--primary-soft) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee { animation: marquee 35s linear infinite; }
+
+/* Gradient-x keyframes used by text-gradient and animate-gradient-x */
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}

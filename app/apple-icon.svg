@@ -1,0 +1,33 @@
+<svg width="180" height="180" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EF1A2D"/>
+      <stop offset="55%" stop-color="#FF4D5E"/>
+      <stop offset="100%" stop-color="#FF8A3D"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- iOS applies its own corner mask; fill the canvas edge to edge -->
+  <rect width="180" height="180" fill="url(#bg)"/>
+  <rect width="180" height="180" fill="url(#shine)"/>
+
+  <g fill="#ffffff">
+    <!-- T -->
+    <rect x="20"  y="52" width="62" height="19" rx="5"/>
+    <rect x="40"  y="52" width="22" height="85" rx="5"/>
+
+    <!-- R -->
+    <rect x="92"  y="52" width="22" height="85" rx="5"/>
+    <rect x="92"  y="52" width="58" height="19" rx="5"/>
+    <rect x="92"  y="84" width="52" height="17" rx="5"/>
+    <rect x="138" y="52" width="17" height="40" rx="5"/>
+    <path d="M114 92 L160 138 L138 138 L98 98 Z"/>
+  </g>
+
+  <!-- Accent dot in #FFF200 yellow -->
+  <circle cx="158" cy="152" r="11" fill="#FFF200"/>
+</svg>
